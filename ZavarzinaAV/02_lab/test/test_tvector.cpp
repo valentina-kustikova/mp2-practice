@@ -124,6 +124,8 @@ TEST(TDynamicVector, can_assign_vectors_of_different_size)
     v1[0] = 10;
     v1[1] = 20;
 
+    v2 = v1;
+
     EXPECT_TRUE(v1 == v2);
 }
 
@@ -161,8 +163,8 @@ TEST(TDynamicVector, can_add_scalar_to_vector)
     TDynamicVector<int> v(3), exp(3);
 
     v[0] = 1; exp[0] = 6;
-    v[1] = 2; exp[0] = 7;
-    v[2] = 3; exp[0] = 8;
+    v[1] = 2; exp[1] = 7;
+    v[2] = 3; exp[2] = 8;
 
     EXPECT_EQ(v + 5, exp);
 }
@@ -175,8 +177,6 @@ TEST(TDynamicVector, can_subtract_scalar_from_vector)
     v[1] = 20; exp[1] = 15;
     v[2] = 30; exp[2] = 25;
 
-    TDynamicVector<int> result = v - 5;
-
     EXPECT_EQ(v - 5, exp);
 }
 
@@ -188,29 +188,26 @@ TEST(TDynamicVector, can_multiply_scalar_by_vector)
     v[1] = 3; exp[1] = 6;
     v[2] = 4; exp[2] = 8;
 
-    TDynamicVector<int> result = v * 2;
+    EXPECT_EQ(v*2, exp);
 
-    EXPECT_EQ(4, result[0]);
-    EXPECT_EQ(6, result[1]);
-    EXPECT_EQ(8, result[2]);
 }
 
 TEST(TDynamicVector, can_add_vectors_with_equal_size)
 {
     TDynamicVector<int> v1(3); // todo exp
     TDynamicVector<int> v2(3);
+    TDynamicVector<int> exp(3);
 
     for (int i = 0; i < 3; i++)
     {
         v1[i] = i + 1;
         v2[i] = i + 4;
     }
+    exp[0] = 5;
+    exp[1] = 7;
+    exp[2] = 9;
 
-    TDynamicVector<int> result = v1 + v2;
-
-    EXPECT_EQ(5, result[0]);
-    EXPECT_EQ(7, result[1]);
-    EXPECT_EQ(9, result[2]);
+    EXPECT_EQ(v1 + v2, exp);
 }
 
 TEST(TDynamicVector, cant_add_vectors_with_not_equal_size)
@@ -225,18 +222,18 @@ TEST(TDynamicVector, can_subtract_vectors_with_equal_size)
 {
     TDynamicVector<int> v1(3); // todo exp
     TDynamicVector<int> v2(3);
+    TDynamicVector<int> exp(3);
 
     for (int i = 0; i < 3; i++)
     {
         v1[i] = i + 5;
         v2[i] = i + 1;
     }
+    exp[0] = 4;
+    exp[1] = 4;
+    exp[2] = 4;
 
-    TDynamicVector<int> result = v1 - v2;
-
-    EXPECT_EQ(4, result[0]);
-    EXPECT_EQ(4, result[1]);
-    EXPECT_EQ(4, result[2]);
+    EXPECT_EQ(v1 - v2, exp);
 }
 
 TEST(TDynamicVector, cant_subtract_vectors_with_not_equal_size)

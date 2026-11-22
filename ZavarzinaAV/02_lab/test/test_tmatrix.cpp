@@ -51,7 +51,7 @@ TEST(TDynamicMatrix, copied_matrix_has_its_own_memory)
 
     m1[0][0] = 100;
 
-    EXPECT_NE(m, m1);
+    EXPECT_FALSE(m == m1);
 }
 
 TEST(TDynamicMatrix, can_get_size)
@@ -170,6 +170,7 @@ TEST(TDynamicMatrix, matrices_with_different_size_are_not_equal)
     TDynamicMatrix<int> m1(2);
     TDynamicMatrix<int> m2(3);
 
+
     EXPECT_FALSE(m1 == m2);
 }
 
@@ -177,6 +178,7 @@ TEST(TDynamicMatrix, can_add_matrices_with_equal_size)
 {
     TDynamicMatrix<int> m1(2);  // todo exp
     TDynamicMatrix<int> m2(2);
+    TDynamicMatrix<int> exp(2);
 
     m1[0][0] = 1;
     m1[0][1] = 2;
@@ -188,12 +190,12 @@ TEST(TDynamicMatrix, can_add_matrices_with_equal_size)
     m2[1][0] = 7;
     m2[1][1] = 8;
 
-    TDynamicMatrix<int> result = m1 + m2;
+    exp[0][0] = 6;
+    exp[0][1] = 8;
+    exp[1][0] = 10;
+    exp[1][1] = 12;
 
-    EXPECT_EQ(6, result[0][0]);
-    EXPECT_EQ(8, result[0][1]);
-    EXPECT_EQ(10, result[1][0]);
-    EXPECT_EQ(12, result[1][1]);
+    EXPECT_TRUE((m1 + m2) == exp);
 }
 
 TEST(TDynamicMatrix, cant_add_matrices_with_not_equal_size)
@@ -225,7 +227,7 @@ TEST(TDynamicMatrix, can_subtract_matrices_with_equal_size)
     exp[1][0] = 4;
     exp[1][1] = 4;
 
-    EXPECT_EQ(m1 - m2, exp);
+    EXPECT_TRUE((m1 - m2) == exp);
 }
 
 TEST(TDynamicMatrix, cant_subtract_matrixes_with_not_equal_size)
@@ -239,24 +241,26 @@ TEST(TDynamicMatrix, cant_subtract_matrixes_with_not_equal_size)
 TEST(TDynamicMatrix, can_multiply_matrix_by_scalar)
 {
     TDynamicMatrix<int> m(2); // todo exp
+    TDynamicMatrix<int> exp(2);
 
     m[0][0] = 1;
     m[0][1] = 2;
     m[1][0] = 3;
     m[1][1] = 4;
 
-    TDynamicMatrix<int> result = m * 2;
+    exp[0][0] = 2;
+    exp[0][1] = 4;
+    exp[1][0] = 6;
+    exp[1][1] = 8;
 
-    EXPECT_EQ(2, result[0][0]);
-    EXPECT_EQ(4, result[0][1]);
-    EXPECT_EQ(6, result[1][0]);
-    EXPECT_EQ(8, result[1][1]);
+    EXPECT_TRUE((m * 2) == exp);
 }
 
 TEST(TDynamicMatrix, can_multiply_matrix_by_vector_with_equal_size)
 {
     TDynamicMatrix<int> m(2); // todo exp
     TDynamicVector<int> v(2);
+    TDynamicVector<int> exp(2);
 
     m[0][0] = 1;
     m[0][1] = 2;
@@ -266,10 +270,10 @@ TEST(TDynamicMatrix, can_multiply_matrix_by_vector_with_equal_size)
     v[0] = 5;
     v[1] = 6;
 
-    TDynamicVector<int> result = m * v;
+    exp[0] = 17;
+    exp[1] = 39;
 
-    EXPECT_EQ(17, result[0]);
-    EXPECT_EQ(39, result[1]);
+    EXPECT_EQ(m * v, exp);
 }
 
 TEST(TDynamicMatrix, cant_multiply_matrix_by_vector_with_different_size)
@@ -284,6 +288,7 @@ TEST(TDynamicMatrix, can_multiply_matrices_with_equal_size)
 {
     TDynamicMatrix<int> m1(2); // todo exp
     TDynamicMatrix<int> m2(2);
+    TDynamicMatrix<int> exp(2);
 
     m1[0][0] = 1;
     m1[0][1] = 2;
@@ -295,12 +300,12 @@ TEST(TDynamicMatrix, can_multiply_matrices_with_equal_size)
     m2[1][0] = 7;
     m2[1][1] = 8;
 
-    TDynamicMatrix<int> result = m1 * m2;
+    exp[0][0] = 19;
+    exp[0][1] = 22;
+    exp[1][0] = 43;
+    exp[1][1] = 50;
 
-    EXPECT_EQ(19, result[0][0]);
-    EXPECT_EQ(22, result[0][1]);
-    EXPECT_EQ(43, result[1][0]);
-    EXPECT_EQ(50, result[1][1]);
+    EXPECT_TRUE((m1 * m2) == exp);
 }
 
 TEST(TDynamicMatrix, cant_multiply_matrices_with_different_size)

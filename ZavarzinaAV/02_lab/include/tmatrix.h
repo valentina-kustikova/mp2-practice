@@ -248,12 +248,16 @@ class TDynamicMatrix : private TDynamicVector<TDynamicVector<T>>
 public:
   TDynamicMatrix(size_t s = 1) : TDynamicVector<TDynamicVector<T>>(CheckSize(s))
   {
-    for (size_t i = 0; i < sz; i++)
-      pMem[i] = TDynamicVector<T>(sz);
+      if (s == 0 || s > MAX_MATRIX_SIZE)
+          throw out_of_range("Invalid matrix size");
+
+      for (size_t i = 0; i < sz; i++)
+          pMem[i] = TDynamicVector<T>(sz-i);
   }
 
   using TDynamicVector<TDynamicVector<T>>::size;
   using TDynamicVector<TDynamicVector<T>>::operator[];
+  using TDynamicVector<TDynamicVector<T>>::at;
 
   // сравнение
   bool operator==(const TDynamicMatrix& m) const noexcept
@@ -275,7 +279,7 @@ public:
       TDynamicMatrix res(sz);
 
       for (size_t i = 0; i < sz; i++) {
-          for (size_t j = 0; j < sz; j++) {
+          for (size_t j = 0; j < sz-i; j++) {
 
               res[i][j] = pMem[i][j] * val;
           }
@@ -294,8 +298,8 @@ public:
       for (size_t i = 0; i < sz; i++) {
           T sum = T();
 
-          for (size_t j = 0; j < sz; j++) {
-              sum+= pMem[i][j] * v[j];
+          for (size_t j = 0; j < sz-i; j++) {
+              sum+= pMem[i][j] * v[i+j];
           }
 
           res[i] = sum;
@@ -312,7 +316,7 @@ public:
       TDynamicMatrix res(sz);
       for (size_t i = 0; i < sz; i++) {
 
-          for (size_t j = 0; j < sz; j++) {
+          for (size_t j = 0; j < sz-i; j++) {
 
               res[i][j] = pMem[i][j] + m.pMem[i][j];
           }
@@ -328,7 +332,7 @@ public:
       TDynamicMatrix res(sz);
       for (size_t i = 0; i < sz; i++) {
 
-          for (size_t j = 0; j < sz; j++) {
+          for (size_t j = 0; j < sz-i; j++) {
 
               res[i][j] = pMem[i][j] - m.pMem[i][j];
           }
@@ -345,12 +349,12 @@ public:
 
       for (size_t i = 0; i < sz; i++){
 
-          for (size_t j = 0; j < sz; j++){
+          for (size_t j = 0; j < sz-i; j++){
               res[i][j] = T();
 
-              for (size_t k = 0; k < sz; k++){
+              for (size_t k = 0; k <= j; k++){
                   
-                  res[i][j] += pMem[i][k] * m.pMem[k][j];
+                  res[i][j] += pMem[i][k] * m[i+k][j-k];
               }
           }
       }
@@ -363,7 +367,7 @@ public:
   {
       for (size_t i = 0; i < v.sz; i++){
           
-          for (size_t j = 0; j < v.sz; j++){
+          for (size_t j = 0; j < v.sz-i; j++){
               
               istr >> v.pMem[i][j];
           }
@@ -376,8 +380,10 @@ public:
       for (size_t i = 0; i < v.sz; i++){
 
           for (size_t j = 0; j < v.sz; j++){
-
-              ostr << v.pMem[i][j] << ' ';
+              if (i > j)
+                  ostr << 0 << " ";
+              else
+                  ostr << v.pMem[i][j-i] << ' ';
           }
           ostr << '\n';
       }
