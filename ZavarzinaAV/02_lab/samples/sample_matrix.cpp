@@ -19,8 +19,8 @@ void main()
   for (i = 0; i < 5; i++)
     for (j = i; j < 5; j++ )
     {
-      a[i][j] =  i * 10 + j;
-      b[i][j] = (i * 10 + j) * 100;
+      a[i][j-i] =  i * 10 + j;
+      b[i][j-i] = (i * 10 + j) * 100;
     }
   c = a + b;
   d = b - a;
@@ -31,6 +31,6 @@ void main()
   cout << "Matrix c = a + b" << endl << c << endl;
   cout << "Matrix d = b - a" << endl << d << endl;
   cout << "Matrix f = a * b" << endl << f << endl;
-  cout << "Matrix g = a * g" << endl << g << endl;
+  cout << "Matrix g = a * 5" << endl << g << endl;
 }
 //---------------------------------------------------------------------------

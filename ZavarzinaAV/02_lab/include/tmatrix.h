@@ -237,16 +237,8 @@ class TDynamicMatrix : private TDynamicVector<TDynamicVector<T>>
   using TDynamicVector<TDynamicVector<T>>::pMem;
   using TDynamicVector<TDynamicVector<T>>::sz;
 
-  static size_t CheckSize(size_t s)
-  {
-      if (s == 0 || s > MAX_MATRIX_SIZE)
-          throw out_of_range("Invalid matrix size");
-
-      return s;
-  }
-
 public:
-  TDynamicMatrix(size_t s = 1) : TDynamicVector<TDynamicVector<T>>(CheckSize(s))
+  TDynamicMatrix(size_t s = 1) : TDynamicVector<TDynamicVector<T>>(s)
   {
       if (s == 0 || s > MAX_MATRIX_SIZE)
           throw out_of_range("Invalid matrix size");
