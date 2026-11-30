@@ -71,14 +71,14 @@ TEST(TDynamicVector, throws_when_set_element_with_negative_index)
 {
     TDynamicVector<int> v(4);
 
-    ASSERT_ANY_THROW(v[-1] = 10);
+    ASSERT_ANY_THROW(v.at(-1) = 10);
 }
 
 TEST(TDynamicVector, throws_when_set_element_with_too_large_index)
 {
     TDynamicVector<int> v(4);
 
-    ASSERT_ANY_THROW(v[4] = 10);
+    ASSERT_ANY_THROW(v.at(4) = 10);
 }
 
 TEST(TDynamicVector, can_assign_vector_to_itself)
@@ -171,7 +171,7 @@ TEST(TDynamicVector, can_add_scalar_to_vector)
 
 TEST(TDynamicVector, can_subtract_scalar_from_vector)
 {
-    TDynamicVector<int> v(3), exp(3); // todo exp
+    TDynamicVector<int> v(3), exp(3);
 
     v[0] = 10; exp[0] = 5;
     v[1] = 20; exp[1] = 15;
@@ -182,7 +182,7 @@ TEST(TDynamicVector, can_subtract_scalar_from_vector)
 
 TEST(TDynamicVector, can_multiply_scalar_by_vector)
 {
-    TDynamicVector<int> v(3), exp(3); // todo exp
+    TDynamicVector<int> v(3), exp(3);
 
     v[0] = 2; exp[0] = 4;
     v[1] = 3; exp[1] = 6;
@@ -194,7 +194,7 @@ TEST(TDynamicVector, can_multiply_scalar_by_vector)
 
 TEST(TDynamicVector, can_add_vectors_with_equal_size)
 {
-    TDynamicVector<int> v1(3); // todo exp
+    TDynamicVector<int> v1(3);
     TDynamicVector<int> v2(3);
     TDynamicVector<int> exp(3);
 

@@ -70,7 +70,7 @@ TEST(TDynamicMatrix, throws_when_set_element_with_negative_index)
 {
     TDynamicMatrix<int> m(2);
 
-    ASSERT_ANY_THROW(m[-1][0] = 10);
+    ASSERT_ANY_THROW(m.at(-1).at(0) = 10);
 
 }
 
@@ -78,7 +78,7 @@ TEST(TDynamicMatrix, throws_when_set_element_with_too_large_index)
 {
     TDynamicMatrix<int> m(2);
 
-    ASSERT_ANY_THROW(m[2][0] = 10);
+    ASSERT_ANY_THROW(m.at(2).at(0) = 10);
 }
 
 TEST(TDynamicMatrix, can_assign_matrix_to_itself)
@@ -169,7 +169,7 @@ TEST(TDynamicMatrix, matrices_with_different_size_are_not_equal)
 
 TEST(TDynamicMatrix, can_add_matrices_with_equal_size)
 {
-    TDynamicMatrix<int> m1(2);  // todo exp
+    TDynamicMatrix<int> m1(2);
     TDynamicMatrix<int> m2(2);
     TDynamicMatrix<int> exp(2);
 
@@ -228,7 +228,7 @@ TEST(TDynamicMatrix, cant_subtract_matrixes_with_not_equal_size)
 
 TEST(TDynamicMatrix, can_multiply_matrix_by_scalar)
 {
-    TDynamicMatrix<int> m(2); // todo exp
+    TDynamicMatrix<int> m(2);
     TDynamicMatrix<int> exp(2);
 
     m[0][0] = 1;
@@ -244,7 +244,7 @@ TEST(TDynamicMatrix, can_multiply_matrix_by_scalar)
 
 TEST(TDynamicMatrix, can_multiply_matrix_by_vector_with_equal_size)
 {
-    TDynamicMatrix<int> m(2); // todo exp
+    TDynamicMatrix<int> m(2);
     TDynamicVector<int> v(2);
     TDynamicVector<int> exp(2);
 
@@ -271,7 +271,7 @@ TEST(TDynamicMatrix, cant_multiply_matrix_by_vector_with_different_size)
 
 TEST(TDynamicMatrix, can_multiply_matrices_with_equal_size)
 {
-    TDynamicMatrix<int> m1(2); // todo exp
+    TDynamicMatrix<int> m1(2); 
     TDynamicMatrix<int> m2(2);
     TDynamicMatrix<int> exp(2);
 

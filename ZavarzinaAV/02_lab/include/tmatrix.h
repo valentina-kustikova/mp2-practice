@@ -92,17 +92,11 @@ public:
    //индексация
   T& operator[](size_t ind)
   {
-      if (ind >= sz)
-          throw out_of_range("Index out of range");
-
       return pMem[ind];
   }
 
   const T& operator[](size_t ind) const
   {
-      if (ind >= sz)
-          throw out_of_range("Index out of range");
-
       return pMem[ind];
   }
   // индексация с контролем
@@ -194,7 +188,7 @@ public:
 
       return res;
   }
-  T operator*(const TDynamicVector& v) noexcept(noexcept(T()))
+  T operator*(const TDynamicVector& v)
   {
       if (sz != v.sz)
           throw invalid_argument("Different vector sizes");
@@ -271,10 +265,7 @@ public:
       TDynamicMatrix res(sz);
 
       for (size_t i = 0; i < sz; i++) {
-          for (size_t j = 0; j < sz-i; j++) {
-
-              res[i][j] = pMem[i][j] * val;
-          }
+          res[i] = pMem[i] * val;
       }
       return res;
   }
@@ -307,11 +298,7 @@ public:
 
       TDynamicMatrix res(sz);
       for (size_t i = 0; i < sz; i++) {
-
-          for (size_t j = 0; j < sz-i; j++) {
-
-              res[i][j] = pMem[i][j] + m.pMem[i][j];
-          }
+          res[i] = pMem[i] + m.pMem[i];
       }
       return res;
   }
@@ -323,11 +310,7 @@ public:
 
       TDynamicMatrix res(sz);
       for (size_t i = 0; i < sz; i++) {
-
-          for (size_t j = 0; j < sz-i; j++) {
-
-              res[i][j] = pMem[i][j] - m.pMem[i][j];
-          }
+          res[i] = pMem[i]- m.pMem[i];
       }
       return res;
   }
