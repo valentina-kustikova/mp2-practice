@@ -12,7 +12,7 @@ void main(void)
 {
     setlocale(LC_ALL, "Russian");
 
-    TDynamicMatrix<int> a(5), b(5), c(5), d(5), e(5), f(5), p(3);
+    TDynamicMatrix<int> a(5), b(5), c(5), d(5), e(5), f1(5), f2(5), p(3);
     TDynamicVector<int> v(3), res(3);
     int i, j;
     
@@ -29,14 +29,16 @@ void main(void)
 
     c = a + b;
     e = b - d;
-    f = a * b;
+    f1 = a * b;
+    f2 = a * 3;
 
     cout << "Matrix a = " << endl << a << endl;
     cout << "Matrix d = " << endl << d << endl;
     cout << "Matrix b = " << endl << b << endl;
     cout << "Matrix c = a + b" << endl << c << endl;
     cout << "Matrix e = b - d" << endl << e << endl;
-    cout << "Matrix f = a * b" << endl << f << endl;
+    cout << "Matrix f1 = a * b" << endl << f1 << endl;
+    cout << "Matrix f2 = a * 3" << endl << f2 << endl;
 
     bool flag_eq = (a == b);
     cout << "a == b? : " << boolalpha << flag_eq << endl << endl;
@@ -49,6 +51,7 @@ void main(void)
             p[i][j - i] = (i + 1) * 5 + j;
         }
     }
+
 
     res = p * v;
 

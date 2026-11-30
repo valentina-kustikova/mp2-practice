@@ -40,7 +40,7 @@ TEST(TDynamicMatrix, copied_matrix_has_its_own_memory)
     m[0][0] = 42;
     TDynamicMatrix<int> p(m);
     m[0][0] = 100;
-    EXPECT_NE(p[0][0], m[0][0]);
+    EXPECT_NE(p, m);
 }
 
 TEST(TDynamicMatrix, can_get_size)
@@ -128,6 +128,18 @@ TEST(TDynamicMatrix, cant_add_matrices_with_not_equal_size)
 {
     TDynamicMatrix<int> m(4), p(6);
     EXPECT_ANY_THROW(m + p);
+}
+
+TEST(TDynamicMatrix, can_multiply_matrix_on_scalar)
+{
+    TDynamicMatrix<int> m(4), res(4);
+    for (int i = 0; i < 4; i++) {
+        for (int j = i; j < 4; j++) {
+            m[i][j - i] = i + j;
+            res[i][j - i] = (i + j) * 3;
+        }
+    }
+    EXPECT_EQ(res, m * 3);
 }
 
 TEST(TDynamicMatrix, can_subtract_matrices_with_equal_size)

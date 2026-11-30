@@ -36,7 +36,7 @@ TEST(TDynamicVector, copied_vector_has_its_own_memory)
 	v[0] = 5; v[1] = 5; v[2] = 5;
 	TDynamicVector<int> p(v);
 	p[0] = 99;
-	EXPECT_FALSE(p[0] == v[0]);
+	EXPECT_FALSE(p == v);
 }
 
 TEST(TDynamicVector, can_get_size)
