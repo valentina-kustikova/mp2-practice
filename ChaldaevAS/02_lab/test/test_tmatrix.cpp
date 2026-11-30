@@ -251,3 +251,24 @@ TEST(TDynamicMatrix, cant_subtract_matrixes_with_not_equal_size)
 	EXPECT_ANY_THROW(m1 - m2);
 }
 
+TEST(TDynamicMatrix, constructor_creates_triangular_matrix)
+{
+	TDynamicMatrix<int> m(4);
+
+	EXPECT_EQ(m[0].size(), 4);
+	EXPECT_EQ(m[1].size(), 3);
+	EXPECT_EQ(m[2].size(), 2);
+	EXPECT_EQ(m[3].size(), 1);
+}
+
+
+TEST(TDynamicMatrix, constructor_initializes_elements_with_zero)
+{
+	TDynamicMatrix<int> m(3);
+
+	for (size_t i = 0; i < m.size(); i++) {
+		for (size_t j = 0; j < m.size() - i; j++) {
+			EXPECT_EQ(m[i][j], 0);
+		}
+	}
+}

@@ -301,3 +301,24 @@ TEST(TDynamicVector, cant_multiply_vectors_with_not_equal_size)
 	EXPECT_ANY_THROW(a * b);
 }
 
+
+
+TEST(TDynamicVector, default_constructor_initializes_element_with_zero) {
+	TDynamicVector<int> a;
+
+	EXPECT_EQ(a.size(), 1);
+	EXPECT_EQ(a[0], 0);
+}
+
+
+TEST(TDynamicVector, move_constructor_transfers_elements)
+{
+	int arr[] = { 10, 25, 187 };
+	TDynamicVector<int> a(arr, 3);
+
+	arr[0] = 100;
+
+	EXPECT_EQ(a[0], 10);
+	EXPECT_EQ(a[1], 25);
+	EXPECT_EQ(a[2], 187);
+}
