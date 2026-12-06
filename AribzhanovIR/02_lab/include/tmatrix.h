@@ -125,18 +125,16 @@ public:
   // скалярные операции
   TDynamicVector operator+(T val)
   {
-      if (val != 0) {
-          for (int i = 0; i < sz; i++) {
-              pMem[i] += val;
-          }
-      }
+    for (int i = 0; i < sz; i++) {
+        pMem[i] = pMem[i] + val;
+    }
       return *this;
   }
   TDynamicVector operator-(T val)
   {
       if (val != 0) {
           for (int i = 0; i < sz; i++) {
-              pMem[i] -= val;
+              pMem[i] = pMem[i] -  val;
           }
       }
       return *this;
@@ -144,7 +142,7 @@ public:
   TDynamicVector operator*(T val)
   {
       for (int i = 0; i < sz; i++)
-          pMem[i] *= val;
+          pMem[i] = pMem[i] * val;
       return *this;
   }
 
@@ -174,9 +172,9 @@ public:
       if (sz != v.sz) {
           throw std::exception("");
       }
-      T res = 0;
+      T res = T();
       for (int i = 0; i < sz; ++i) {
-          res += this->pMem[i] * v.pMem[i];
+          res = res + this->pMem[i] * v.pMem[i];
       }
       return res;
   }
@@ -238,7 +236,7 @@ public:
       TDynamicMatrix<T> res(sz);
 
       for (int i = 0; i < res.sz; i++) {
-          res.pMem[i] =this->pMem[i] *val;
+          res.pMem[i] = this->pMem[i] *val;
       }
       return res;
   }
@@ -248,7 +246,10 @@ public:
   
       TDynamicVector<T> res(sz);
       for (int i = 0; i < sz; i++) {
-          res[i] = this->pMem[i] * v;
+          T sum = T();
+         for(int j = i; j < sz; j ++)
+          sum = sum + this->pMem[i][j - i] * v[j]; // todo
+         res[i] = sum;
       }
       return res;
       
@@ -282,9 +283,9 @@ public:
     TDynamicMatrix<T> res(sz);
     for (int i = 0; i < res.sz; i++) {
         for (int j = i; j < res.sz; j++) {
-            T sum = 0;
+            T sum = T();
             for (int k = i; k <= j; k++) {
-                sum += this->pMem[i][k - i] * m.pMem[k][j - k];
+                sum = sum + this->pMem[i][k - i] * m.pMem[k][j - k];
             }
             res.pMem[i][j - i] = sum;
         }
