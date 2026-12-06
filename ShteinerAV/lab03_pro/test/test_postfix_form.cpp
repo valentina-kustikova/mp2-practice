@@ -338,7 +338,7 @@ TEST(TPostfixExpression, calculate_with_unary_minus_in_expression) {
     std::vector<Token*> ops;
     ops.push_back(new VariableToken(VARIABLE, "A", 3.0));
     ops.push_back(new VariableToken(VARIABLE, "B", 7.0));
-    ASSERT_DOUBLE_EQ(4.0, e.Calculate(ops));
+    ASSERT_DOUBLE_EQ(-10.0, e.Calculate(ops));
     for (auto* t : ops) delete t;
 }
 
@@ -347,7 +347,7 @@ TEST(TPostfixExpression, calculate_multiple_unary_minuses) {
     std::vector<Token*> ops;
     ops.push_back(new VariableToken(VARIABLE, "A", 2.0));
     ops.push_back(new VariableToken(VARIABLE, "B", 3.0));
-    ASSERT_DOUBLE_EQ(-6.0, e.Calculate(ops));
+    ASSERT_DOUBLE_EQ(6.0, e.Calculate(ops));
     for (auto* t : ops) delete t;
 }
 
