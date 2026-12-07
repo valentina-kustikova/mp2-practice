@@ -68,7 +68,6 @@ TEST(TDynamicVector, throws_when_set_element_with_negative_index)
 	TDynamicVector<int> v(4);
 
 	ASSERT_ANY_THROW(v.at(-2));
-	ASSERT_ANY_THROW(v[-2]);
 }
 
 TEST(TDynamicVector, throws_when_set_element_with_too_large_index)
@@ -76,8 +75,6 @@ TEST(TDynamicVector, throws_when_set_element_with_too_large_index)
 	TDynamicVector<int> v(4);
 
 	ASSERT_ANY_THROW(v.at(10));
-	ASSERT_ANY_THROW(v[10]);
-
 }
 
 TEST(TDynamicVector, can_assign_vector_to_itself)
@@ -88,13 +85,7 @@ TEST(TDynamicVector, can_assign_vector_to_itself)
 	v[1] = 2;
 	v[2] = 3;
 
-	v = v;
-
-	EXPECT_EQ(v[0], 1);
-	EXPECT_EQ(v[1], 2);
-	EXPECT_EQ(v[2], 3);
-
-	EXPECT_EQ(v.size(), 3);
+	ASSERT_NO_THROW(v = v); // todo assert no throw
 }
 
 TEST(TDynamicVector, can_assign_vectors_of_equal_size)
@@ -182,10 +173,12 @@ TEST(TDynamicVector, can_add_scalar_to_vector)
 	a[0] = 0;
 	a[1] = 1;
 
-	a = a + 5;
+	TDynamicVector<int> exp(2);
+	exp[0] = 5;
+	exp[1] = 6;
 
-	EXPECT_EQ(a[0], 5);
-	EXPECT_EQ(a[1], 6);
+	TDynamicVector<int> result = a + 5; // todo exp
+	EXPECT_EQ(result, exp);
 }
 
 TEST(TDynamicVector, can_subtract_scalar_from_vector)

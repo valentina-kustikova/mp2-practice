@@ -84,12 +84,10 @@ public:
   // индексация
   T& operator[](size_t ind)
   {
-      if (ind >= sz) throw out_of_range("Vector ind should be less than size of the vector");
       return pMem[ind];
   }
   const T& operator[](size_t ind) const
   {
-      if (ind >= sz) throw out_of_range("Vector ind should be less than size of the vector");
       return pMem[ind];
   }
   // индексация с контролем
@@ -166,7 +164,7 @@ public:
       }
       return result;
   }
-  T operator*(const TDynamicVector& v) noexcept(noexcept(T()))
+  T operator*(const TDynamicVector& v)
   {
       if (sz != v.sz)
           throw length_error("Vectors must have the equel size");
@@ -226,9 +224,7 @@ public:
     {
         if (sz != m.sz) return false;
         for (size_t i = 0; i < sz; i++) {
-            for (size_t j = 0; j < sz - i; j++) {
-                if (pMem[i][j] != m.pMem[i][j]) return false;
-            }
+            if (pMem[i] != m.pMem[i]) return false; // todo
         }
         return true;
     }
@@ -239,9 +235,7 @@ public:
         TDynamicMatrix result(*this);
 
         for (size_t i = 0; i < sz; i++) {
-            for (size_t j = 0; j < sz - i; j++) {
-                result.pMem[i][j] *= val;
-            }
+            result[i] = pMem[i] * val; // todo
         }
         return result;
     }
@@ -255,7 +249,7 @@ public:
 
         TDynamicVector<T> result(sz);
         for (size_t i = 0; i < sz; i++) {
-            for (size_t j = 0; j < sz - i; j++) {
+            for (size_t j = 0; j < sz - i; j++) { 
                 result[i] += pMem[i][j] * v[i + j];
             }
         }
@@ -271,9 +265,7 @@ public:
         TDynamicMatrix result(sz);
 
         for (size_t i = 0; i < sz; i++) {
-            for (size_t j = 0; j < sz - i; j++) {
-                result[i][j] = pMem[i][j] + m.pMem[i][j];
-            }
+            result[i] = pMem[i] + m.pMem[i]; // todo
         }
         return result;
     }
@@ -286,9 +278,7 @@ public:
         TDynamicMatrix result(*this);
 
         for (size_t i = 0; i < sz; i++) {
-            for (size_t j = 0; j < sz - i; j++) {
-                result[i][j] = pMem[i][j] - m.pMem[i][j];
-            }
+            result[i] = pMem[i] - m.pMem[i]; // todo
         }
         return result;
     }
