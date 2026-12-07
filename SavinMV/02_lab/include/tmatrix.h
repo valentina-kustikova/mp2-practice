@@ -85,14 +85,10 @@ public:
     // индексация
     T& operator[](size_t ind)
     {
-        if (ind >= sz)
-            throw std::out_of_range("Index out of range");
         return pMem[ind];
     }
     const T& operator[](size_t ind) const
     {
-        if (ind >= sz)
-            throw std::out_of_range("Index out of range");
         return pMem[ind];
     }
     // индексация с контролем

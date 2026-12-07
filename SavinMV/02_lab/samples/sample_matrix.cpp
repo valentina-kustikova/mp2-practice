@@ -74,7 +74,7 @@ int main()
  
     try {
         cout << "tr1[1][2]: ";
-        cout << tr1[1][2] << endl;
+        cout << tr1.at(1).at(2) << endl;
     }
     catch (const std::out_of_range& e) {
         cout << "Error occurred: " << e.what() << endl;
