@@ -9,13 +9,19 @@ TEST(TPostfixExpression, can_create_from_simple_expression_with_low_letters) {
     ASSERT_NO_THROW(TPostfixExpression e("a+b"));
 }
 
-TEST(TPostfixExpression, can_create_from_simple_expression_with_identifier) {
+TEST(TPostfixExpression, can_create_from_simple_expression_with_identifier1) {
     ASSERT_NO_THROW(TPostfixExpression e("x1+x2"));
+}
+
+TEST(TPostfixExpression, can_create_from_simple_expression_with_identifier2) {
     ASSERT_NO_THROW(TPostfixExpression e("x_1a+x_1b"));
 }
 
-TEST(TPostfixExpression, can_create_from_simple_expression_with_constants) {
+TEST(TPostfixExpression, can_create_from_simple_expression_with_constants1) {
     ASSERT_NO_THROW(TPostfixExpression e("-1.2 + 5"));
+}
+
+TEST(TPostfixExpression, can_create_from_simple_expression_with_constants2) {
     ASSERT_NO_THROW(TPostfixExpression e("1.02 + (-1.2)"));
 }
 
@@ -26,7 +32,6 @@ TEST(TPostfixExpression, can_create_from_expression_with_negative_letters) {
 TEST(TPostfixExpression, can_create_from_complex_expression) {
     ASSERT_NO_THROW(TPostfixExpression e("(-A + B) * C / 2.5"));
 }
-
 
 
 TEST(TPostfixExpression, converts_single_variable) {

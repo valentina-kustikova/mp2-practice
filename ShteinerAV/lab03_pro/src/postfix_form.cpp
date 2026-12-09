@@ -8,8 +8,10 @@
 
 bool TPostfixExpression::valid_operand(char c, const std::string& buffer) const {
 	if (buffer.empty() && (isalpha(c) || isdigit(c))) return true;
-	else if (!buffer.empty() && isalpha(buffer[0]) && (isalpha(c) || isdigit(c) || c == '_')) return true;
-	else if (!buffer.empty() && isdigit(buffer[0]) && (isdigit(c) || (c == '.' && buffer.find('.') == std::string::npos))) return true;
+	else if (!buffer.empty() && isalpha(buffer[0]) && (isalpha(c) ||
+		     isdigit(c) || c == '_')) return true;
+	else if (!buffer.empty() && isdigit(buffer[0]) && (isdigit(c) ||
+		     (c == '.' && buffer.find('.') == std::string::npos))) return true;
 
 	return false;
 }
