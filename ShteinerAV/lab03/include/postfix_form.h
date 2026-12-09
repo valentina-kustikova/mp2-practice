@@ -9,7 +9,7 @@ private:
     std::string infixExpr;
     std::string postfixExpr;
 
-    int GetPriority(char op) const; // const char op
+    int GetPriority(char op) const; 
     double ReadValue(const char name) const;
 public:
     TPostfixExpression(const std::string& expr);
