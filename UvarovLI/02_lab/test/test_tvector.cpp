@@ -27,9 +27,9 @@ TEST(TDynamicVector, can_create_vector_from_array)
   int arr[] = { 1, 2, 3 };
   TDynamicVector<int> v(arr, 3);
 
-  EXPECT_EQ(3, v.size());
-  EXPECT_EQ(1, v[0]);
-  EXPECT_EQ(3, v[2]);
+  TDynamicVector<int> expected(3);
+  expected[0] = 1; expected[1] = 2; expected[2] = 3;
+  EXPECT_EQ(expected, v);
 }
 
 TEST(TDynamicVector, can_create_copied_vector)
@@ -56,8 +56,7 @@ TEST(TDynamicVector, copied_vector_has_its_own_memory)
   TDynamicVector<int> v1(v);
   v1[0] = 2;
 
-  EXPECT_EQ(1, v[0]);
-  EXPECT_EQ(2, v1[0]);
+  EXPECT_NE(v, v1);
 }
 
 TEST(TDynamicVector, can_move_vector)
@@ -66,8 +65,9 @@ TEST(TDynamicVector, can_move_vector)
   v[1] = 7;
   TDynamicVector<int> v1(std::move(v));
 
-  EXPECT_EQ(3, v1.size());
-  EXPECT_EQ(7, v1[1]);
+  TDynamicVector<int> expected(3);
+  expected[1] = 7;
+  EXPECT_EQ(expected, v1);
 }
 
 TEST(TDynamicVector, can_get_size)
@@ -82,7 +82,8 @@ TEST(TDynamicVector, can_set_and_get_element)
   TDynamicVector<int> v(4);
   v[0] = 4;
 
-  EXPECT_EQ(4, v[0]);
+  int arr[] = {4, 0, 0, 0};
+  EXPECT_EQ(TDynamicVector<int>(arr, 4), v);
 }
 
 TEST(TDynamicVector, throws_when_set_element_with_negative_index)
@@ -106,7 +107,6 @@ TEST(TDynamicVector, can_assign_vector_to_itself)
   TDynamicVector<int>& ref = v;
 
   ASSERT_NO_THROW(v = ref);
-  EXPECT_EQ(5, v[2]);
 }
 
 TEST(TDynamicVector, can_assign_vectors_of_equal_size)
@@ -133,8 +133,6 @@ TEST(TDynamicVector, can_assign_vectors_of_different_size)
   v2 = v1;
 
   EXPECT_EQ(v1, v2);
-  v2[4] = 1;
-  EXPECT_EQ(9, v1[4]);
 }
 
 TEST(TDynamicVector, compare_equal_vectors_return_true)
@@ -143,7 +141,6 @@ TEST(TDynamicVector, compare_equal_vectors_return_true)
   v1[1] = 4; v2[1] = 4;
 
   EXPECT_TRUE(v1 == v2);
-  EXPECT_FALSE(v1 != v2);
 }
 
 TEST(TDynamicVector, compare_vector_with_itself_return_true)

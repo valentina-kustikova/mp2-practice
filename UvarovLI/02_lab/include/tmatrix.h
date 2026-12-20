@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <cassert>
 #include <stdexcept>
+#include <utility>
 
 using namespace std;
 
@@ -206,11 +207,38 @@ public:
   TDynamicMatrix(size_t s = 1) : TDynamicVector<TDynamicVector<T>>(checkSize(s))
   {
     for (size_t i = 0; i < sz; i++)
-      pMem[i] = TDynamicVector<T>(sz);
+      pMem[i] = TDynamicVector<T>(sz - i);
   }
 
-  using TDynamicVector<TDynamicVector<T>>::operator[];
-  using TDynamicVector<TDynamicVector<T>>::at;
+  // В строке i первый сохранённый элемент — диагональный.
+  template<class Vector>
+  class Row
+  {
+    Vector& data;
+    size_t first;
+  public:
+    Row(Vector& row, size_t i) : data(row), first(i) {}
+    size_t size() const noexcept { return data.size(); }
+    decltype(auto) at(size_t j) const
+    {
+      if (j < first)
+        throw out_of_range("Column below diagonal");
+      return data.at(j - first);
+    }
+    decltype(auto) operator[](size_t j) const { return at(j); }
+  };
+
+  Row<TDynamicVector<T>> at(size_t i)
+  {
+    return {TDynamicVector<TDynamicVector<T>>::at(i), i};
+  }
+  Row<const TDynamicVector<T>> at(size_t i) const
+  {
+    return {TDynamicVector<TDynamicVector<T>>::at(i), i};
+  }
+  auto operator[](size_t i) { return at(i); }
+  auto operator[](size_t i) const { return at(i); }
+
   using TDynamicVector<TDynamicVector<T>>::size;
 
   // сравнение
@@ -239,7 +267,8 @@ public:
       throw length_error("Matrix and vector sizes must match");
     TDynamicVector<T> res(sz);
     for (size_t i = 0; i < sz; i++)
-      res[i] = pMem[i] * v; // скалярное произведение строки на вектор
+      for (size_t j = i; j < sz; j++)
+        res[i] += pMem[i][j - i] * v[j];
     return res;
   }
 
@@ -268,11 +297,11 @@ public:
       throw length_error("Matrices must have equal size");
     TDynamicMatrix res(sz);
     for (size_t i = 0; i < sz; i++)
-      for (size_t k = 0; k < sz; k++)
+      for (size_t k = i; k < sz; k++)
       {
-        T a = pMem[i][k];
-        for (size_t j = 0; j < sz; j++)
-          res.pMem[i][j] += a * m.pMem[k][j];
+        T a = pMem[i][k - i];
+        for (size_t j = k; j < sz; j++)
+          res.pMem[i][j - i] += a * m.pMem[k][j - k];
       }
     return res;
   }
@@ -281,13 +310,30 @@ public:
   friend istream& operator>>(istream& istr, TDynamicMatrix& v)
   {
     for (size_t i = 0; i < v.sz; i++)
+    {
+      for (size_t j = 0; j < i; j++)
+      {
+        T value{};
+        if (!(istr >> value))
+          return istr;
+        if (value != T())
+        {
+          istr.setstate(ios::failbit);
+          return istr;
+        }
+      }
       istr >> v.pMem[i];
+    }
     return istr;
   }
   friend ostream& operator<<(ostream& ostr, const TDynamicMatrix& v)
   {
     for (size_t i = 0; i < v.sz; i++)
+    {
+      for (size_t j = 0; j < i; j++)
+        ostr << T() << ' ';
       ostr << v.pMem[i] << endl;
+    }
     return ostr;
   }
 };
