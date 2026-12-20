@@ -82,7 +82,7 @@ public:
 	}
 
 	bool operator==(const TStack& other) const {
-		if (maxSize != other.maxSize || topIdx != other.topIdx) return false;
+		if (memSize != other.memSize || topIdx != other.topIdx) return false;
 		for (int i = 0; i <= topIdx; i++) {
 			if (!(pMem[i] == other.pMem[i])) return false;
 		}
