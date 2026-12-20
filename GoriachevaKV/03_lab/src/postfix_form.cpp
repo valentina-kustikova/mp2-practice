@@ -1,9 +1,9 @@
-#include <iostream>
 #include <vector>
 #include <array>
 
 #include "stack.h"
 #include "postfix_form.h"
+
 
 const int MAX_CHAR = 128;
 

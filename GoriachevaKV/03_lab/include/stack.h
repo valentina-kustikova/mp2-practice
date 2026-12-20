@@ -1,9 +1,8 @@
 #ifndef STACK_H
 #define STACK_H
 
-#include <iostream>
-#include <utility>
 #include <algorithm>
+
 
 const int MAX_STACK_SIZE = 100000000;
 

@@ -1,7 +1,6 @@
 #include "stack.h"
-
 #include <gtest\gtest.h>
-#include <utility>
+
 
 TEST(TStack, can_create_stack_with_positive_size)
 {
