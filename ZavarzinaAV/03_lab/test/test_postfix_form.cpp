@@ -5,8 +5,6 @@
 using namespace std;
 
 
-// (A+B)*C - (B-A)/(B-C)*K
-
 TEST(PostfixForm, can_getpostfix_simple_expression)
 {
     ArithmeticExpression ae("A+B");
@@ -35,17 +33,27 @@ TEST(PostfixForm, can_getpostfix_expression_with_priority)
     EXPECT_EQ(ae.GetPostfix(), "ABC*+");
 }
 
-TEST(PostfixForm, cant_double_operators) { // 3 tests
+TEST(PostfixForm, can_getpostfix_expression_with_div) // (A+B)*C - (B-A)/(B-C)*K
+{
+    ArithmeticExpression ae("(A+B)*C-(B-A)/(B-C)*K");
+
+    EXPECT_EQ(ae.GetPostfix(), "AB+C*BA-BC-/K*-");
+}
+
+TEST(PostfixForm, cant_double_operators1) { // 3 tests
     ArithmeticExpression ae1("A++B");
     EXPECT_THROW(ae1.GetPostfix(), exception);
+}
 
+TEST(PostfixForm, cant_double_operators2) {
     ArithmeticExpression ae2("A+++B");
     EXPECT_THROW(ae2.GetPostfix(), exception);
+}
 
+TEST(PostfixForm, cant_double_operators3){
     ArithmeticExpression ae3("A*-B");
     EXPECT_THROW(ae3.GetPostfix(), exception);
 }
-
 
 TEST(PostfixForm, can_compute_simple_expression)
 {
@@ -122,16 +130,22 @@ TEST(PostfixForm, cant_empty_expression) {
     EXPECT_THROW(ae.GetPostfix(), exception);
 }
 
-TEST(PostfixForm, cant_invalid_parentheses) {
+TEST(PostfixForm, cant_invalid_parentheses1) {
     ArithmeticExpression ae1("((A+B)");
     EXPECT_THROW(ae1.GetPostfix(), exception);
+}
 
+TEST(PostfixForm, cant_invalid_parentheses2) {
     ArithmeticExpression ae2("A+B)");
     EXPECT_THROW(ae2.GetPostfix(), exception);
+}
 
+TEST(PostfixForm, cant_invalid_parentheses3) {
     ArithmeticExpression ae3(")A+B(");
     EXPECT_THROW(ae3.GetPostfix(), exception);
+}
 
+TEST(PostfixForm, cant_invalid_parentheses4){
     ArithmeticExpression ae4("A+()");
     EXPECT_THROW(ae4.GetPostfix(), exception);
 }

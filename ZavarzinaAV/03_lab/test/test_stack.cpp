@@ -129,24 +129,3 @@ TEST(Stack, cant_get_top_element_when_stack_is_empty)
 
     ASSERT_ANY_THROW(s.top());
 }
-
-TEST(Stack, can_clear_stack)
-{
-    Stack<int> s(5);
-    s.push(10);
-    s.push(20);
-
-    s.clear();
-
-    EXPECT_TRUE(s.is_empty());
-}
-
-TEST(Stack, can_push_element_after_clear)
-{
-    Stack<int> s(5);
-    s.push(10);
-    s.clear();
-
-    s.push(20);
-    EXPECT_EQ(s.top(), 20);
-}

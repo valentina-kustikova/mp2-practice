@@ -31,7 +31,6 @@ public:
 };
 
 
-// Конструктор
 template<typename T>
 Stack<T>::Stack(size_t sz) : size(sz), top_idx(-1)
 {
@@ -41,8 +40,6 @@ Stack<T>::Stack(size_t sz) : size(sz), top_idx(-1)
     st = new T[size];
 }
 
-
-// Конструктор копирования
 template<typename T>
 Stack<T>::Stack(const Stack<T>& s)
     : size(s.size), top_idx(s.top_idx)
@@ -53,8 +50,6 @@ Stack<T>::Stack(const Stack<T>& s)
         st[i] = s.st[i];
 }
 
-
-// Конструктор перемещения
 template<typename T>
 Stack<T>::Stack(Stack<T>&& s)
     : size(s.size), top_idx(s.top_idx), st(s.st)
@@ -64,16 +59,12 @@ Stack<T>::Stack(Stack<T>&& s)
     s.top_idx = -1;
 }
 
-
-// Деструктор
 template<typename T>
 Stack<T>::~Stack()
 {
     delete[] st;
 }
 
-
-// Добавление элемента
 template<typename T>
 void Stack<T>::push(const T& x)
 {
@@ -83,8 +74,6 @@ void Stack<T>::push(const T& x)
     st[++top_idx] = x;
 }
 
-
-// Удаление элемента
 template<typename T>
 void Stack<T>::pop()
 {
@@ -94,8 +83,6 @@ void Stack<T>::pop()
     top_idx--;
 }
 
-
-// Получение верхнего элемента
 template<typename T>
 T Stack<T>::top() const
 {
@@ -120,31 +107,18 @@ bool Stack<T>::operator==(const Stack<T>& s) const
     return true;
 }
 
-// Проверка заполненности
 template<typename T>
 bool Stack<T>::is_full() const
 {
     return top_idx == static_cast<int>(size) - 1;
 }
 
-
-// Проверка пустоты
 template<typename T>
 bool Stack<T>::is_empty() const
 {
     return top_idx == -1;
 }
 
-
-// Очистка стека
-template<typename T>
-void Stack<T>::clear()
-{
-    top_idx = -1;
-}
-
-
-// Оператор присваивания копированием
 template<typename T>
 Stack<T>& Stack<T>::operator=(const Stack<T>& s)
 {
@@ -165,8 +139,6 @@ Stack<T>& Stack<T>::operator=(const Stack<T>& s)
     return *this;
 }
 
-
-// Оператор присваивания перемещением
 template<typename T>
 Stack<T>& Stack<T>::operator=(Stack<T>&& s)
 {

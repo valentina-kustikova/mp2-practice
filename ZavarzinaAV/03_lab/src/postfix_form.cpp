@@ -7,14 +7,15 @@ using namespace std;
 
 
 ArithmeticExpression::ArithmeticExpression(const string& ex)
-    : expression(ex), operatorStack(ex.size() + 1),postfixStack(ex.size() + 1){}
+    : expression(ex){}
 
 
-string ArithmeticExpression::GetPostfix(){
+string ArithmeticExpression::GetPostfix() const{
 
     CheckExpression();
-    operatorStack.clear();
-    postfixStack.clear();
+
+    Stack<char> operatorStack(expression.size() + 1);
+    Stack<char> postfixStack(expression.size() + 1);
 
     for (char c : expression){
 
@@ -28,19 +29,19 @@ string ArithmeticExpression::GetPostfix(){
 
         else if (c == ')'){
 
-            ProcessClosingBracket();
+            ProcessClosingBracket(operatorStack, postfixStack);
         }
 
         else if (c == '+' || c == '-' || c == '*' || c == '/')
 
-            ProcessOperator(c);
+            ProcessOperator(c, operatorStack, postfixStack);
 
         else
 
             throw std::runtime_error("Incorrect symbol");
     }
 
-    MoveRemainingOperators();
+    MoveRemainingOperators(operatorStack, postfixStack);
 
     string result;
 
@@ -57,8 +58,8 @@ string ArithmeticExpression::GetPostfix(){
 
 
 
-double ArithmeticExpression::Compute(const vector<pair<char, double>>& vars)
-{
+double ArithmeticExpression::Compute(const vector<pair<char, double>>& vars) const{
+
     string postfix = GetPostfix();
 
     Stack<double> valueStack(expression.size() + 1);
@@ -106,28 +107,24 @@ double ArithmeticExpression::Compute(const vector<pair<char, double>>& vars)
     return answer;
 }
 
-vector<pair<char, double>> ArithmeticExpression::MakeVectorPair(){
+vector<pair<char, double>> ArithmeticExpression::MakeVectorPair() const{
 
     vector<pair<char, double>> vars;
+    vector<char> unique = GetUnique();
 
-    for (char c : expression){
-
-        if (isalpha(static_cast<unsigned char>(c))){
-            double value;
-
-            if (!FindVariableValue(c, vars, value)) {
-                cout << "Введите значение " << c << ": ";
-                cin >> value;
-                vars.push_back({ c, value });
-            }
+    for (char c : unique){
+        
+        double value;
+        cout << "Введите значение " << c << ": ";
+        cin >> value;
+        vars.push_back({ c, value });
+         
         }
-    }
-
     return vars;
 }
 
 
-int ArithmeticExpression::Priority(char op) {
+int ArithmeticExpression::Priority(char op)const {
 
     switch (op) {
 
@@ -145,19 +142,20 @@ int ArithmeticExpression::Priority(char op) {
 }
 
 
-void ArithmeticExpression::ProcessOperator(char op) {
+void ArithmeticExpression::ProcessOperator(char op, Stack<char>& operatorStack, Stack<char>& postfixStack) const{
+
     while (!operatorStack.is_empty() && operatorStack.top() != '(' && Priority(operatorStack.top()) >= Priority(op)) {
 
-        char op = operatorStack.top();
+        char topOp = operatorStack.top();
         operatorStack.pop();
-        postfixStack.push(op);
+        postfixStack.push(topOp);
     }
 
     operatorStack.push(op);
 }
 
 
-void ArithmeticExpression::ProcessClosingBracket() {
+void ArithmeticExpression::ProcessClosingBracket(Stack<char>& operatorStack, Stack<char>& postfixStack) const{
 
     while (!operatorStack.is_empty() && operatorStack.top() != '(') {
 
@@ -172,7 +170,7 @@ void ArithmeticExpression::ProcessClosingBracket() {
 }
 
 
-void ArithmeticExpression::MoveRemainingOperators() {
+void ArithmeticExpression::MoveRemainingOperators(Stack<char>& operatorStack, Stack<char>& postfixStack) const{
 
     while (!operatorStack.is_empty()) {
 
@@ -185,7 +183,7 @@ void ArithmeticExpression::MoveRemainingOperators() {
     }
 }
 
-bool ArithmeticExpression::FindVariableValue(char name, const vector<pair<char, double>>& vars, double& value ) {
+bool ArithmeticExpression::FindVariableValue(char name, const vector<pair<char, double>>& vars, double& value ) const {
 
     for (const auto& var : vars) {
 
@@ -198,7 +196,7 @@ bool ArithmeticExpression::FindVariableValue(char name, const vector<pair<char, 
     return false;
 }
 
-double ArithmeticExpression::Calculate(char op, double a, double b) {
+double ArithmeticExpression::Calculate(char op, double a, double b) const{
 
     switch (op)
     {
@@ -223,7 +221,7 @@ double ArithmeticExpression::Calculate(char op, double a, double b) {
 }
 
 //A+B*A
-vector<char> ArithmeticExpression::GetUnique(){
+vector<char> ArithmeticExpression::GetUnique() const{
 
     vector<char> result;
 
