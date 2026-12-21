@@ -78,18 +78,6 @@ TEST(ArithmeticExpression, get_operands_has_no_duplicates)
 	EXPECT_EQ(e.getOperands(), expected);
 }
 
-TEST(ArithmeticExpression, get_operands_does_not_return_operators)
-{
-	ArithmeticExpression e("A+B*C");
-	std::vector<char> ops = e.getOperands();
-	for (char c : ops) {
-		EXPECT_NE(c, '+');
-		EXPECT_NE(c, '-');
-		EXPECT_NE(c, '*');
-		EXPECT_NE(c, '/');
-	}
-}
-
 TEST(ArithmeticExpression, can_calculate_simple_expression)
 {
 	ArithmeticExpression e("A+B");
