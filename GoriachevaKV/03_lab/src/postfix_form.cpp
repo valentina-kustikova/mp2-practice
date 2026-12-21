@@ -85,7 +85,7 @@ double ArithmeticExpression::Calculate(const std::vector<std::pair<char, double>
 		if (isVariable(ch)) {
 			double value = 0.0;
 			bool found = false;
-			for (const auto& op : operands) {
+			for (const std::pair<char, double>& op : operands) {
 				if (op.first == ch) {
 					value = op.second;
 					found = true;
