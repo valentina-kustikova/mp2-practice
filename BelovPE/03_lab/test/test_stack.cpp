@@ -37,12 +37,24 @@ TEST(Stack, can_pop_element) {
     ASSERT_NO_THROW(s.pop());
 }
 
-TEST(Stack, elements_are_popped_in_reverse_order) {
+// Разделено на 3 отдельных теста
+TEST(Stack, first_pop_returns_last_pushed) {
     Stack<int> s(5);
     s.push(10); s.push(20); s.push(30);
     EXPECT_EQ(30, s.top());
+}
+
+TEST(Stack, second_pop_returns_second_pushed) {
+    Stack<int> s(5);
+    s.push(10); s.push(20); s.push(30);
     s.pop();
     EXPECT_EQ(20, s.top());
+}
+
+TEST(Stack, third_pop_returns_first_pushed) {
+    Stack<int> s(5);
+    s.push(10); s.push(20); s.push(30);
+    s.pop();
     s.pop();
     EXPECT_EQ(10, s.top());
 }

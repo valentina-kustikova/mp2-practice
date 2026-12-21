@@ -15,6 +15,7 @@ private:
     int getPriority(char c) const;
     void validate() const;
     std::vector<char> GetUnique() const;
+    double findVariableValue(char c, const std::vector<std::pair<char, double>>& vars) const;
 
 public:
     ArithmeticExpression();

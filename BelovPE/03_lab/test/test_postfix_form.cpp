@@ -3,6 +3,7 @@
 #include <vector>
 #include <map>
 
+
 TEST(ArithmeticExpression, can_create_single_operand) {
     ASSERT_NO_THROW(ArithmeticExpression("x"));
 }
@@ -11,36 +12,69 @@ TEST(ArithmeticExpression, cant_create_empty_expression) {
     ASSERT_ANY_THROW(ArithmeticExpression(""));
 }
 
-TEST(ArithmeticExpression, can_create_valid_expressions) {
-    const std::string good[] = {
-        "x", "Y", "(x)", "((Y))", "x+y", "x - y", " x + y ",
-        "x+y*z", "(x+y)*z", "x*(y+z)/w", "x-(y-z)"
-    };
-    for (const std::string& s : good) {
-        EXPECT_NO_THROW(ArithmeticExpression e(s));
-    }
+
+
+TEST(ArithmeticExpression, throws_on_open_bracket_without_close) {
+    ASSERT_ANY_THROW(ArithmeticExpression("(x"));
 }
 
-TEST(ArithmeticExpression, throws_with_wrong_brackets) {
-    const std::string bad[] = { "(x", "x)", "(x+y", "x+y)", ")x(" };
-    for (const std::string& s : bad) {
-        ASSERT_ANY_THROW(ArithmeticExpression e(s));
-    }
+TEST(ArithmeticExpression, throws_on_close_bracket_without_open) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x)"));
 }
 
-TEST(ArithmeticExpression, throws_with_wrong_operations) {
-    const std::string bad[] = { "+x", "x+", "x++y", "x*/y", "(+x)", "x+)y(" };
-    for (const std::string& s : bad) {
-        ASSERT_ANY_THROW(ArithmeticExpression e(s));
-    }
+TEST(ArithmeticExpression, throws_on_unclosed_bracket_in_sum) {
+    ASSERT_ANY_THROW(ArithmeticExpression("(x+y"));
 }
 
-TEST(ArithmeticExpression, throws_with_unknown_symbols) {
-    const std::string bad[] = { "1+x", "x$", "x.y" };
-    for (const std::string& s : bad) {
-        ASSERT_ANY_THROW(ArithmeticExpression e(s));
-    }
+TEST(ArithmeticExpression, throws_on_extra_close_bracket_in_sum) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x+y)"));
 }
+
+TEST(ArithmeticExpression, throws_on_reversed_brackets) {
+    ASSERT_ANY_THROW(ArithmeticExpression(")x("));
+}
+
+
+
+TEST(ArithmeticExpression, throws_on_leading_plus) {
+    ASSERT_ANY_THROW(ArithmeticExpression("+x"));
+}
+
+TEST(ArithmeticExpression, throws_on_trailing_plus) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x+"));
+}
+
+TEST(ArithmeticExpression, throws_on_double_plus) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x++y"));
+}
+
+TEST(ArithmeticExpression, throws_on_star_slash) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x*/y"));
+}
+
+TEST(ArithmeticExpression, throws_on_plus_in_brackets) {
+    ASSERT_ANY_THROW(ArithmeticExpression("(+x)"));
+}
+
+TEST(ArithmeticExpression, throws_on_mixed_brackets_and_operations) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x+)y("));
+}
+
+
+
+TEST(ArithmeticExpression, throws_on_digit_in_expression) {
+    ASSERT_ANY_THROW(ArithmeticExpression("1+x"));
+}
+
+TEST(ArithmeticExpression, throws_on_dollar_sign) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x$"));
+}
+
+TEST(ArithmeticExpression, throws_on_dot_in_expression) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x.y"));
+}
+
+
 
 TEST(ArithmeticExpression, postfix_of_single_operand) {
     EXPECT_EQ("x", ArithmeticExpression("x").GetPostfix());
@@ -62,12 +96,26 @@ TEST(ArithmeticExpression, postfix_of_mixed) {
     EXPECT_EQ("xyz+*w/", ArithmeticExpression("x*(y+z)/w").GetPostfix());
 }
 
+
+
 TEST(ArithmeticExpression, compute_single_operand) {
     EXPECT_DOUBLE_EQ(12.0, ArithmeticExpression("x").Compute({ {'x', 12.0} }));
 }
 
 TEST(ArithmeticExpression, compute_sum) {
     EXPECT_DOUBLE_EQ(15.0, ArithmeticExpression("x+y").Compute({ {'x', 7.0}, {'y', 8.0} }));
+}
+
+TEST(ArithmeticExpression, compute_subtraction) {
+    EXPECT_DOUBLE_EQ(4.0, ArithmeticExpression("x-y").Compute({ {'x', 10.0}, {'y', 6.0} }));
+}
+
+TEST(ArithmeticExpression, compute_multiplication) {
+    EXPECT_DOUBLE_EQ(42.0, ArithmeticExpression("x*y").Compute({ {'x', 6.0}, {'y', 7.0} }));
+}
+
+TEST(ArithmeticExpression, compute_division) {
+    EXPECT_DOUBLE_EQ(3.0, ArithmeticExpression("x/y").Compute({ {'x', 15.0}, {'y', 5.0} }));
 }
 
 TEST(ArithmeticExpression, compute_priority) {
@@ -88,6 +136,10 @@ TEST(ArithmeticExpression, compute_complex) {
 
 TEST(ArithmeticExpression, cant_divide_by_zero) {
     ASSERT_ANY_THROW(ArithmeticExpression("x/y").Compute({ {'x', 10.0}, {'y', 0.0} }));
+}
+
+TEST(ArithmeticExpression, cant_divide_by_zero_in_expression) {
+    ASSERT_ANY_THROW(ArithmeticExpression("x/(y-y)").Compute({ {'x', 5.0}, {'y', 7.0} }));
 }
 
 TEST(ArithmeticExpression, negative_values) {

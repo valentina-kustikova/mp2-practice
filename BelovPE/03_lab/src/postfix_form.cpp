@@ -27,11 +27,9 @@ void ArithmeticExpression::validate() const {
     if (expression.empty()) {
         throw std::string("Expression is empty");
     }
-
     int balance = 0;
     enum class State { Expect_Operand, Expect_Operation };
     State state = State::Expect_Operand;
-
     for (char c : expression) {
         if (c == ' ') continue;
 
@@ -40,7 +38,6 @@ void ArithmeticExpression::validate() const {
         if (balance < 0) {
             throw std::string("Wrong bracket order");
         }
-
         if (state == State::Expect_Operand) {
             if (isOperand(c)) {
                 state = State::Expect_Operation;
@@ -58,7 +55,6 @@ void ArithmeticExpression::validate() const {
             }
         }
     }
-
     if (balance != 0) {
         throw std::string("Wrong bracket order");
     }
@@ -68,12 +64,11 @@ void ArithmeticExpression::validate() const {
 }
 
 std::string ArithmeticExpression::GetPostfix() const {
-    Stack<char> operands(10000);
-    Stack<char> operations(10000);
-
+    int stack_size = static_cast<int>(expression.length()) + 1;
+    Stack<char> operands(stack_size);
+    Stack<char> operations(stack_size);
     for (char c : expression) {
         if (c == ' ') continue;
-
         if (isOperand(c)) {
             operands.push(c);
         }
@@ -88,21 +83,17 @@ std::string ArithmeticExpression::GetPostfix() const {
             operations.pop();
         }
         else {
-            while (!operations.is_empty() &&
-                operations.top() != '(' &&
-                getPriority(operations.top()) >= getPriority(c)) {
+            while (!operations.is_empty() && operations.top() != '(' && getPriority(operations.top()) >= getPriority(c)) {
                 operands.push(operations.top());
                 operations.pop();
             }
             operations.push(c);
         }
     }
-
     while (!operations.is_empty()) {
         operands.push(operations.top());
         operations.pop();
     }
-
     std::string result = "";
     while (!operands.is_empty()) {
         result = operands.top() + result;
@@ -111,25 +102,23 @@ std::string ArithmeticExpression::GetPostfix() const {
     return result;
 }
 
+
+double ArithmeticExpression::findVariableValue(char c, const std::vector<std::pair<char, double>>& vars) const {
+    for (const auto& p : vars) {
+        if (p.first == c) {
+            return p.second;
+        }
+    }
+    throw std::string("Variable not found");
+}
+
 double ArithmeticExpression::Compute(const std::vector<std::pair<char, double>>& vars) const {
     std::string postfix = GetPostfix();
-    Stack<double> values(10000);
-
+    int stack_size = static_cast<int>(postfix.length()) + 1;
+    Stack<double> values(stack_size);
     for (char c : postfix) {
         if (isOperand(c)) {
-            double value = 0.0;
-            bool found = false;
-            for (const auto& p : vars) {
-                if (p.first == c) {
-                    value = p.second;
-                    found = true;
-                    break;
-                }
-            }
-            if (!found) {
-                throw std::string("Variable not found");
-            }
-            values.push(value);
+            values.push(findVariableValue(c, vars));
         }
         else {
             double op2 = values.top();
