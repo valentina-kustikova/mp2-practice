@@ -149,16 +149,38 @@ TEST(TStack, throws_when_pop_from_empty_stack)
     ASSERT_ANY_THROW(s.pop());
 }
 
-TEST(TStack, works_lifo)
+TEST(TStack, works_lifo_1)
 {
     TStack<int> s(3);
     s.push(1);
     s.push(2);
     s.push(3);
+    s.pop();
 
-    ASSERT_EQ(3, s.Top()); s.pop();
-    ASSERT_EQ(2, s.Top()); s.pop();
-    ASSERT_EQ(1, s.Top()); s.pop();
+    ASSERT_EQ(2, s.Top());
+}
+TEST(TStack, works_lifo_2)
+{
+    TStack<int> s(3);
+    s.push(1);
+    s.push(2);
+    s.push(3);
+    s.pop();
+    s.pop();
+
+    ASSERT_EQ(1, s.Top());
+}
+
+TEST(TStack, works_lifo_full)
+{
+    TStack<int> s(3);
+    s.push(1);
+    s.push(2);
+    s.push(3);
+    s.pop();
+    s.pop();
+    s.pop();
+
     ASSERT_TRUE(s.isEmpty());
 }
 

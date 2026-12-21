@@ -4,7 +4,6 @@
 #include <vector>
 #include <utility>
 #include <stdexcept>
-#include "stack.h"
 #include "postfix_form.h"
 
 using namespace std;
@@ -23,10 +22,10 @@ int main()
         vector<pair<char, double>> operands;
         expr.SetOperandValue(operands);
 
-        double result = expr.Calculate(operands);
-
         cout << "\nИнфиксная форма: " << expr.GetInfix() << "\n";
         cout << "Постфиксная форма: " << expr.GetPostfix() << "\n";
+
+        double result = expr.Calculate(operands);
         cout << "Результат вычисления: " << result << "\n";
     }
     catch (const exception& e)
