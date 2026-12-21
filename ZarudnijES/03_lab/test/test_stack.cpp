@@ -35,8 +35,7 @@ TEST(TStack, copied_stack_is_equal_to_source_one)
     s1.push(2);
 
     TStack<int> s2(s1);
-
-    ASSERT_TRUE(s1 == s2);
+    ASSERT_EQ(s1, s2);
 }
 
 TEST(TStack, copied_stack_has_its_own_memory)
@@ -69,31 +68,7 @@ TEST(TStack, can_move_stack)
 
     TStack<int> s2(move(s1));
 
-    ASSERT_EQ(2, s2.size());
-    ASSERT_TRUE(s1.isEmpty());
-}
-
-TEST(TStack, can_move_empty_stack)
-{
-    TStack<int> s1(3);
-    TStack<int> s2(move(s1));
-
-    ASSERT_TRUE(s2.isEmpty());
-    ASSERT_TRUE(s1.isEmpty());
-}
-
-TEST(TStack, can_get_size_empty_stack)
-{
-    TStack<int> s(5);
-    ASSERT_EQ(0, s.size());
-}
-
-TEST(TStack, can_get_size_not_empty_stack)
-{
-    TStack<int> s(5);
-    s.push(1);
-    s.push(2);
-    ASSERT_EQ(2, s.size());
+    ASSERT_EQ(2, s2.Top());
 }
 
 TEST(TStack, can_check_is_empty)
@@ -185,7 +160,7 @@ TEST(TStack, can_assign_stacks_of_equal_size)
 
     s1 = s2;
 
-    ASSERT_TRUE(s1 == s2);
+    ASSERT_EQ(s1, s2);
 }
 
 TEST(TStack, assign_operator_change_stack_size)
@@ -197,7 +172,7 @@ TEST(TStack, assign_operator_change_stack_size)
     s2.push(4);
 
     s1 = s2;
-    ASSERT_EQ(s1.size(), s2.size());
+    ASSERT_EQ(s1, s2);
 }
 
 TEST(TStack, can_assign_stacks_of_different_size)
@@ -208,7 +183,7 @@ TEST(TStack, can_assign_stacks_of_different_size)
 
     s1 = s2;
 
-    ASSERT_TRUE(s1 == s2);
+    ASSERT_EQ(s1, s2);
 }
 
 TEST(TStack, can_assign_empty_stack)

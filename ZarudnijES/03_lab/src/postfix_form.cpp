@@ -32,7 +32,7 @@ double TPostfixExpression::ReadValue(char name) const {
         if ((iss >> v) && !(iss >> extra))
             return v;
 
-        cout << "Enter correct value";
+        cout << "Enter correct value\n";
     }
 }
 
@@ -60,8 +60,8 @@ TPostfixExpression::TPostfixExpression(const string& expr) : infixExpr(expr) {
             balance++;
         }
         else if (c == ')') {
-            if (--balance < 0) throw std::runtime_error("Error with ()");
-            while (TStack2.Top() != '(' && (!TStack2.isEmpty())) {
+            if (--balance < 0) throw runtime_error("Error with ()");
+            while (!TStack2.isEmpty() && TStack2.Top() != '(') {
                 TStack1.push(TStack2.Top());
                 TStack2.pop();
             }
@@ -77,7 +77,7 @@ TPostfixExpression::TPostfixExpression(const string& expr) : infixExpr(expr) {
         else throw runtime_error(string("Incorrect symbol '") + c + "'");
     }
 
-    if (balance != 0) throw std::runtime_error("Error with ()");
+    if (balance != 0) throw runtime_error("Error with ()");
     while (!TStack2.isEmpty()) {
         TStack1.push(TStack2.Top());
         TStack2.pop();
@@ -120,7 +120,7 @@ double TPostfixExpression::Calculate(const vector<pair<char, double>>& operands)
         if (IsOperand(c)) {
             double val = 0.0;
             bool found = false;
-            for (const std::pair<char, double>& p : operands) {
+            for (const pair<char, double>& p : operands) {
                 if (p.first == c) {
                     val = p.second;
                     found = true;

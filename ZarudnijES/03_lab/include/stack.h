@@ -1,10 +1,7 @@
-//#pragma once
 #ifndef __TStack_H__
 #define __TStack_H__
 #include <iostream>
 using namespace std;
-//#include <algorithm>
-//#include <stdexcept>
 
 const int STACK_MAX_SIZE = 1000000000;
 
@@ -66,7 +63,6 @@ public:
 		return (!(*this == temp));
 	}
 
-	size_t size() {return top + 1;}
 	bool isEmpty() const {return top == -1;}
 	bool isFull() const {return top == maxsize - 1;}
 

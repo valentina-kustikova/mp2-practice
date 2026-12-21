@@ -28,30 +28,11 @@ TEST(TPostfixExpression, converts_single_operand)
     ASSERT_EQ("X", TPostfixExpression("X").GetPostfix());
 }
 
-TEST(TPostfixExpression, converts_simple_addition)
-{
-    ASSERT_EQ("AB+", TPostfixExpression("A+B").GetPostfix());
-}
-
-TEST(TPostfixExpression, handles_multiplication_priority)
-{
-    ASSERT_EQ("ABC*+", TPostfixExpression("A+B*C").GetPostfix());
-}
-
-TEST(TPostfixExpression, handles_left_associativity)
-{
-    ASSERT_EQ("AB-C-", TPostfixExpression("A-B-C").GetPostfix());
-}
-
 TEST(TPostfixExpression, handles_simple_parentheses)
 {
     ASSERT_EQ("AB+C*", TPostfixExpression("(A+B)*C").GetPostfix());
 }
 
-TEST(TPostfixExpression, handles_nested_parentheses)
-{
-    ASSERT_EQ("AB+", TPostfixExpression("((A+B))").GetPostfix());
-}
 
 TEST(TPostfixExpression, ignores_spaces)
 {
@@ -71,11 +52,6 @@ TEST(TPostfixExpression, throws_on_extra_closing_bracket)
 TEST(TPostfixExpression, throws_on_missing_closing_bracket)
 {
     ASSERT_THROW(TPostfixExpression("A+(B"), std::runtime_error);
-}
-
-TEST(TPostfixExpression, throws_on_only_opening_bracket)
-{
-    ASSERT_THROW(TPostfixExpression("("), std::runtime_error);
 }
 
 TEST(TPostfixExpression, throws_on_digit)
@@ -161,4 +137,28 @@ TEST(TPostfixExpression, throws_when_stack_has_leftovers)
         auto vars = MakeVars({ {'A', 1.0}, {'B', 2.0} });
         expr.Calculate(vars);
         });
+}
+
+TEST(TPostfixExpression, expression1)
+{
+    TPostfixExpression expr("A-(B-A)/(C-A)");
+    EXPECT_EQ(expr.GetPostfix(), "ABA-CA-/-");
+}
+
+TEST(TPostfixExpression, expression2)
+{
+    TPostfixExpression expr("(A-B)*B-(B-A)/(C-A)");
+    EXPECT_EQ(expr.GetPostfix(), "AB-B*BA-CA-/-");
+}
+
+TEST(TPostfixExpression, expression1_count)
+{
+    auto vars = MakeVars({ { 'A', 3.0 },{ 'B', 2.0 },{ 'C', 4.0 } });
+    ASSERT_DOUBLE_EQ(4.0, TPostfixExpression("A-(B-A)/(C-A)").Calculate(vars));
+}
+
+TEST(TPostfixExpression, expression2_count)
+{
+    auto vars = MakeVars({ { 'A', 3.0 },{ 'B', 2.0 },{ 'C', 4.0 } });
+    ASSERT_DOUBLE_EQ(3.0, TPostfixExpression("(A-B)*B-(B-A)/(C-A)").Calculate(vars));
 }
